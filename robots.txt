@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memuat Video...</title>
+<meta name="robots" content="noindex, nofollow">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+.wrap {
+  width: 100%;
+  max-width: 400px;
+  background: #1a1a1a;
+  padding: 40px 24px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid #2a2a2a;
+}
+.countdown {
+  font-size: 72px;
+  font-weight: 800;
+  color: #dc2626;
+  line-height: 1;
+  margin-bottom: 16px;
+  text-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+}
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+p {
+  font-size: 14px;
+  color: #9ca3af;
+  margin-bottom: 28px;
+}
+.btn {
+  display: inline-block;
+  padding: 16px 40px;
+  background: #dc2626;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.btn:hover { transform: scale(1.05); }
+.note { font-size: 11px; color: #6b7280; margin-top: 20px; }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="countdown" id="timer">3</div>
+  <h1>Video Sedang Disiapkan</h1>
+  <p>Kamu akan dialihkan otomatis...</p>
+  
+  <a href="https://namablogkamu.blogspot.com" class="btn" id="manualBtn">KLIK MANUAL DI SINI</a>
+  
+  <div class="note">Jika tidak redirect otomatis</div>
+</div>
+
+<script>
+// GANTI INI PAKAI LINK BLOG KAMU
+var blogUrl = 'https://namablogkamu.blogspot.com'; 
+
+// Update link tombol
+document.getElementById('manualBtn').href = blogUrl;
+
+// Countdown 3-2-1
+var timeLeft = 3;
+var timerElement = document.getElementById('timer');
+
+var countdown = setInterval(function() {
+    timeLeft--;
+    timerElement.textContent = timeLeft;
+    
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        timerElement.textContent = 'GO';
+        // Redirect ke blog
+        window.location.href = blogUrl;
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
